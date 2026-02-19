@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "download-cleanup-advisor"
+version = "0.1.0"
+description = "CLI tool to analyze Downloads folders and generate safe cleanup recommendations"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Thomas20090425" }
+]
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+dca = "download_cleanup_advisor.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
